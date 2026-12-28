@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ממחקר מעמיק למשחק רביעיות</title>
+<meta name="claude:search" content="אתר בעברית למטלה אסינכרונית למורים: מחקר מעמיק (Deep Research) בעזרת בינה מלאכותית, ובניית משחק קלפים חינוכי מסוג רביעיות על בסיסו. עמוד שער מאויר, עמוד הנחיות כלליות ועמוד שלב 1 עם צילומי מסך ופרומפט למילוי ולהעתקה עמוד שלב 2 לתכנון הפדגוגי עמוד שלב 3 עם פרומפט להפיכת המחקר לקלפים עמוד שלב 4 עם פרומפטים לעיצוב הקלפים ועמוד שלב 5 להגשה בפדלט, בגוני סגול, חרדל, ירוק וכתום עם קלפים מאוירים.">
+<meta name="description" content="מטלה אסינכרונית: ממחקר מעמיק (Deep Research) ומבוסס מקורות למשחק רביעיות חינוכי.">
+<meta name="theme-color" content="#2c1748">
+<link rel="icon" href="img/leaf.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Suez+One&display=swap">
+<style>
+/* הצבעים נלקחו מתמונת השער: סוודר סגול, חולצת חרדל, מסגרות הקלפים וצבעי הרביעיות */
+:root{
+  color-scheme:light;
+  --plum:#2c1748; --plum-2:#43256b; --mustard:#f3b02c; --glow:#ffd97a; --cream:#fdeccb;
+  --lilac:#f4ebf8; --ink:#2a1840; --leaf:#4c8a1f; --space:#1d2a78; --lab:#dd610c;
+  --title:"Suez One","Frank Ruhl Libre",Georgia,serif; --text:"Assistant","Arial Hebrew",Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--plum);color:var(--ink);font:400 1.15rem/1.6 var(--text);min-height:100vh;display:flex;flex-direction:column;overflow-x:clip}
+h1,h2,h3{font-family:var(--title);font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+img{max-width:100%;height:auto;display:block}
+bdi{white-space:nowrap}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1240px,100% - 2.5rem);margin-inline:auto}
+
+/* ניווט */
+.nav{background:var(--plum);color:var(--cream)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:.25rem 1.5rem;flex-wrap:wrap;padding-block:.4rem}
+.nav a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.brand{font-family:var(--title);font-size:1.2rem}
+.nav ul{display:flex;flex-wrap:wrap;gap:0 1.4rem;list-style:none;margin:0;padding:0;font-weight:700}
+.nav li a{border-block:3px solid transparent}
+.nav li a:hover{border-bottom-color:#ffffff66}
+.nav li a[aria-current]{border-bottom-color:var(--mustard);color:var(--glow)}
+
+main{flex:1;display:flex;flex-direction:column}
+.page{flex:1}
+.page[hidden]{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:52px;padding:.5rem 1.7rem;border-radius:14px;background:var(--mustard);color:var(--plum);font-weight:800;font-size:1.2rem;text-decoration:none;white-space:nowrap;transition:background .15s}
+.btn:hover{background:var(--glow)}
+.btn svg{width:20px;height:20px}
+
+/* עמוד השער */
+#cover{color:var(--cream);position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(1rem,2.5vh,2rem) 3rem}
+#cover .frame{width:min(1240px,100% - 2.5rem,max(560px,(100vh - 230px)*1.777));margin-inline:auto}
+.head{display:flex;align-items:center;justify-content:space-between;gap:1rem 2rem;margin-bottom:clamp(.9rem,2vh,1.5rem)}
+.head h1{font-size:clamp(2.1rem,4.6vw,3.6rem);color:#fff}
+.art{border:clamp(6px,1vw,13px) solid var(--cream);border-radius:clamp(18px,2.6vw,34px);overflow:hidden;box-shadow:0 0 60px #ffc95a55,0 24px 50px #12062699;aspect-ratio:1672/941;background:var(--plum-2)}
+.art img{width:100%;height:100%;object-fit:cover}
+.ribbon{position:absolute;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* קלף מתוך התמונה */
+.card{border:7px solid var(--cream);border-radius:18px;overflow:hidden;background:var(--cream);aspect-ratio:5/7;box-shadow:0 10px 22px #12062666}
+.card img{width:100%;height:100%;object-fit:cover;border-radius:10px}
+
+.btn.dark{background:var(--plum);color:#fff;margin-top:2.2rem}
+.btn.dark:hover{background:var(--plum-2)}
+
+/* עמוד ההנחיות */
+.hello{background:var(--plum);color:var(--cream);position:relative;isolation:isolate;overflow:hidden;padding-block:clamp(1.8rem,4vw,3.4rem) clamp(3rem,5vw,4.5rem)}
+.hello .ribbon{width:58%;inset-inline-start:auto;left:0;-webkit-mask:linear-gradient(90deg,#000 78%,#0000);mask:linear-gradient(90deg,#000 78%,#0000)}
+.hello .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:2.5rem;align-items:center}
+.hello h1{font-size:clamp(2.2rem,4.8vw,3.7rem);color:#fff}
+.hello p{font-size:clamp(1.2rem,2vw,1.5rem);margin-top:1rem;max-width:30ch}
+.fan{display:flex;justify-content:center;padding:1.5rem 0 1rem}
+.fan .card{width:29%;flex:none;margin-inline:-3%;transition:translate .2s}
+.fan .card:hover{translate:0 -12px}
+.fan .card:nth-child(1){rotate:12deg;margin-top:7%}
+.fan .card:nth-child(2){rotate:4deg;margin-top:1%}
+.fan .card:nth-child(3){rotate:-4deg;margin-top:1%}
+.fan .card:nth-child(4){rotate:-12deg;margin-top:7%}
+
+.way{background:var(--lilac);padding-block:clamp(2.5rem,5vw,4.5rem)}
+.way ol{list-style:none;margin-block:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.5rem,4vw,3.5rem)}
+.way img{width:100%;border:8px solid #fff;border-radius:24px;box-shadow:0 10px 26px #43256b38}
+.way h2{font-size:clamp(1.7rem,3vw,2.3rem);margin:1.3rem 0 .5rem;color:var(--plum-2)}
+.way p{font-size:1.25rem;max-width:44ch}
+
+.goal{background:var(--mustard);padding-block:clamp(2.5rem,5vw,4.5rem)}
+.goal h2{font-size:clamp(2rem,4vw,3rem);color:var(--plum);margin-bottom:1.6rem}
+.goal ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(2.2rem,4vw,3.4rem)}
+.goal li{position:relative;background:var(--c);color:#fff;border:9px solid #fff6e2;border-radius:26px;padding:1.3rem 1.3rem 1.6rem;box-shadow:0 12px 24px #6b430055;text-align:center}
+.goal li+li::before{content:"+";position:absolute;top:50%;inset-inline-start:calc(clamp(2.2rem,4vw,3.4rem)/-2 - 9px);translate:50% -50%;font:400 2.4rem/1 var(--title);color:var(--plum)}
+.goal svg.pic{width:100%;height:190px;display:block;margin-bottom:1rem}
+.minis{height:190px;margin-bottom:1rem;display:flex;justify-content:center;align-items:center}
+.minis .card{width:86px;flex:none;margin-inline:-11px;border-width:4px;border-radius:11px;box-shadow:0 4px 10px #0006}
+.minis .card img{border-radius:7px}
+.minis .card:nth-child(1){rotate:12deg;translate:0 9px}.minis .card:nth-child(2){rotate:4deg}.minis .card:nth-child(3){rotate:-4deg}.minis .card:nth-child(4){rotate:-12deg;translate:0 9px}
+.goal h3{font-size:1.6rem}
+.goal li p{font-size:1.2rem;font-weight:600;margin-top:.35rem}
+
+/* שלב 3 */
+.shots.big{max-width:1100px;gap:1.6rem}
+@media(max-width:520px){.board span{margin:1rem 0 0;text-align:center}}
+.approve .shots.from0{counter-reset:s}
+.sheet{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:min(100%,370px);margin-inline:auto;padding:24px;background:#fff;border:1px solid #dccfe6;border-radius:10px;rotate:2deg;box-shadow:0 14px 30px #43256b40}
+.sheet .card{border:5px solid var(--mustard);background:var(--mustard);border-radius:14px;box-shadow:none}
+.write .second{margin-top:3.5rem}
+.note a{color:var(--plum-2);font-weight:700}
+.paper select{font:700 1em/1.4 var(--text);color:var(--ink);background:#ffe48f;border:0;border-bottom:3px solid var(--lab);border-radius:8px 8px 0 0;padding:.3rem .6rem;min-height:44px;max-width:100%}
+.paper #style{min-height:44px}
+.goal .enough{display:inline-block;background:#fff6e2;color:var(--ink);border-radius:8px;padding:.1rem .8rem;font-weight:700;font-size:1.1rem}
+.shots.up{counter-reset:s 2;gap:1.3rem;margin:1.8rem 0 2.2rem}
+.board{display:flex;align-items:center;justify-content:center;gap:0;flex-wrap:wrap;background:var(--mustard);color:var(--plum);border:8px solid #fff;border-radius:24px;padding:1.8rem 1.4rem;text-decoration:none;box-shadow:0 10px 26px #43256b38}
+.board:hover{background:var(--glow)}
+.board:focus-visible{outline-color:var(--plum-2);border-radius:24px}
+.board img{width:72px;border:4px solid var(--cream);border-radius:10px;margin-inline-end:-12px;box-shadow:0 5px 12px #43256b50}
+.board img:nth-child(1){rotate:9deg}.board img:nth-child(3){rotate:-9deg}
+.board span{font:400 clamp(1.5rem,3vw,2.2rem)/1.25 var(--title);margin-inline-start:2.4rem}
+.board small{display:block;font:600 1.1rem/1.5 var(--text)}
+.shots.run{counter-reset:s 3;gap:1.6rem;margin:1.8rem 0 0}
+.shots.from3{counter-reset:s 2;gap:1.8rem}
+.dot{position:absolute;opacity:0;pointer-events:none}
+.plan .btn{justify-self:start;margin-top:0}
+
+/* שלב 2 */
+.plan{list-style:none;counter-reset:s;margin:0;padding:0}
+.plan>li{counter-increment:s;background:#fff;padding-block:clamp(2.5rem,5vw,4.5rem)}
+.plan>li.lilac{background:var(--lilac)}
+.plan .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:2rem clamp(2rem,5vw,4.5rem);align-items:center}
+.plan .wide{grid-template-columns:minmax(0,1fr)}
+.plan h2{font-size:clamp(1.7rem,3.2vw,2.4rem);color:var(--plum-2);display:flex;align-items:center;gap:1rem}
+.plan h2::before{content:counter(s);flex:none;width:58px;height:78px;display:grid;place-items:center;border:4px solid #fff;border-radius:12px;background:var(--mustard);color:var(--plum);font-size:2.2rem;line-height:1;rotate:-5deg;box-shadow:0 5px 12px #43256b40}
+.plan p{font-size:1.3rem;margin-top:1rem;max-width:56ch}
+.pick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pick .card{position:relative;overflow:visible;border-width:5px;border-radius:14px;opacity:.38;box-shadow:none}
+.pick .on{opacity:1;border-color:var(--mustard);background:var(--mustard);box-shadow:0 8px 18px #43256b45}
+.pick .on::after{content:"";position:absolute;top:-12px;left:-12px;width:32px;height:32px;border-radius:50%;background:var(--leaf) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%;border:2px solid #fff}
+.quad{display:flex;align-items:center}
+.quad .card{flex:1;margin-inline-end:-3%;border-width:5px;border-radius:14px;box-shadow:0 8px 18px #43256b55}
+.quad .card:nth-child(odd){rotate:3deg}.quad .card:nth-child(even){rotate:-3deg}
+.quad .out{margin-inline:9% 0;rotate:-12deg!important;translate:0 24px;opacity:.45;box-shadow:none;border-style:dashed;border-color:var(--lab);background:#fff}
+.styles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(1rem,2.2vw,1.8rem);text-align:center;font-weight:700;font-size:1.2rem}
+.styles .card{border-color:#fff;background:#fff;margin-bottom:.7rem;box-shadow:0 10px 22px #43256b45}
+.styles svg{width:100%;height:100%;display:block;border-radius:10px}
+
+/* שלב 1 */
+.scene{width:100%;border:9px solid var(--cream);border-radius:26px;rotate:-2deg;box-shadow:0 14px 30px #12062699}
+.what,.how,.write,.after{padding-block:clamp(2.5rem,5vw,4.5rem)}
+.what h2,.how h2,.write h2,.after h2{font-size:clamp(1.8rem,3.6vw,2.7rem);color:var(--plum-2)}
+.lead{font-size:1.25rem;margin-top:.9rem;max-width:68ch}
+.what{background:var(--lilac)}
+.does{list-style:none;margin:2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem}
+.does li{background:var(--c);color:#fff;border:8px solid #fff;border-radius:24px;padding:1.5rem 1.4rem;box-shadow:0 10px 24px #43256b38}
+.does svg{width:84px;height:84px;display:block;margin-bottom:1rem}
+.does p{font-size:1.2rem;font-weight:600;line-height:1.5}
+.plus{background:var(--mustard);color:var(--plum);padding-block:clamp(1.8rem,3.5vw,2.8rem)}
+.plus p{font:400 clamp(1.35rem,2.6vw,1.95rem)/1.4 var(--title);text-wrap:balance}
+.how{background:#fff}
+.how a{color:var(--plum-2);font-weight:700}
+.shots{list-style:none;counter-reset:s;margin:2.4rem auto 0;padding:0;display:grid;gap:2.8rem;max-width:940px}
+.shots li{counter-increment:s}
+.shots h3{font:700 1.4rem/1.35 var(--text);display:flex;align-items:center;gap:.9rem;margin-bottom:1rem;text-wrap:wrap}
+.shots h3::before{content:counter(s);flex:none;width:46px;height:60px;display:grid;place-items:center;border-radius:10px;background:var(--mustard);color:var(--plum);font:400 1.7rem/1 var(--title);rotate:-5deg}
+.shot{border:2px solid #dccfe6;border-radius:20px;overflow:hidden;box-shadow:0 10px 26px #43256b2b}
+.shot div{position:relative}
+.shot img{width:100%}
+.shot i{position:absolute;border:4px solid var(--lab);border-radius:14px;box-shadow:0 0 0 4px #dd610c38}
+.write{background:var(--plum);color:var(--cream)}
+.write h2{color:#fff}
+.paper{background:#fff8ea;color:var(--ink);border:9px solid var(--cream);border-radius:26px;padding:clamp(1.1rem,3vw,2.2rem);margin-top:1.8rem;box-shadow:0 14px 34px #12062699}
+.paper h3{font-size:1.5rem;color:var(--plum-2);margin-bottom:.9rem}
+.ptext{font-size:1.22rem;line-height:1.75}
+.ptext p+p{margin-top:.8rem}
+.ptext ol{margin:.8rem 0 0;padding-inline-start:1.6rem}
+.ptext li{margin-bottom:.4rem}
+.paper input{font:700 1em/1.4 var(--text);color:var(--ink);background:#ffe48f;border:0;border-bottom:3px solid var(--lab);border-radius:8px 8px 0 0;padding:.3rem .6rem;min-height:44px;width:17em;max-width:100%;margin-block:.15rem}
+[data-f=grade]{width:12.5em}
+.paper textarea{display:block;width:100%;max-width:100%;resize:vertical;font:700 1em/1.5 var(--text);color:var(--ink);background:#ffe48f;border:0;border-bottom:3px solid var(--lab);border-radius:8px 8px 0 0;padding:.4rem .7rem;margin-block:.3rem;field-sizing:content;min-height:4.4em}
+@supports(field-sizing:content){.paper input{field-sizing:content;width:auto;min-width:7em}}
+.paper :is(input,textarea)::placeholder{color:#6b4a12;opacity:1}
+.paper :is(input,textarea,select):focus-visible{outline-color:var(--plum-2);outline-offset:1px}
+.paper [aria-invalid=true]{background:#ffd3bd}
+.send{display:flex;align-items:center;gap:.8rem 1.2rem;flex-wrap:wrap;margin-top:1.5rem}
+.send .btn{border:0;font-family:inherit;cursor:pointer;min-width:220px}
+.send .btn:focus-visible{outline-color:var(--plum-2)}
+.send p{font-weight:700;font-size:1.1rem}
+
+.after{background:var(--lilac)}
+.approve{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:2rem clamp(2rem,5vw,4.5rem);align-items:center;margin-top:2rem}
+.approve .shots{counter-reset:s 3;margin:0;gap:2rem}
+.approve .shots h3{margin:0}
+.approve .shots p{font-size:1.2rem;margin:.7rem 0 0;padding-inline-start:calc(46px + .9rem)}
+.approve .shot div{width:100%}
+.approve .shot{max-width:460px}
+
+footer{background:var(--plum);color:var(--cream);padding-block:1.6rem;font-size:1.05rem}
+footer .wrap{display:flex;align-items:center;justify-content:center;gap:1rem}
+footer img{width:68px;height:68px;border-radius:50%;object-fit:cover;border:3px solid var(--cream);flex:none;background:var(--plum-2)}
+footer b{color:#fff}
+footer a{color:var(--glow);font-weight:700}
+
+@media(max-width:760px){
+  .head{display:block}
+  .head .btn{display:none}
+  .hello .wrap{grid-template-columns:minmax(0,1fr);gap:.5rem}
+  .hello .ribbon{width:100%;height:62%;top:auto;bottom:0;-webkit-mask:none;mask:none}
+  .scene{margin-top:1.4rem}
+  .fan{max-width:460px;width:100%;margin-inline:auto}
+  .nav ul{gap:0 1.1rem;flex-wrap:wrap;font-size:1rem}
+  .plan .wrap{grid-template-columns:minmax(0,1fr)}
+  .way ol,.goal ul,.does,.approve{grid-template-columns:minmax(0,1fr)}
+  .goal ul{gap:3.2rem;max-width:400px;margin-inline:auto}
+  .goal li+li::before{top:calc(-1.6rem - 9px);inset-inline-start:50%}
+}
+/* בנייד מוצג החלק הימני של הצילום, בגודל קריא */
+@media(max-width:520px){.styles{display:flex;flex-wrap:wrap;justify-content:center}.styles li{width:calc(50% - .6rem)}.shot div{width:140%}.shot.left div{width:170%;margin-inline-start:-70%}}
+@media(min-width:761px){.below{display:none!important}}
+.below{display:flex;margin-top:1.5rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#home">מטלה אסינכרונית</a>
+  <nav aria-label="עמודי האתר"><ul>
+    <li><a href="#home" data-p="home">עמוד השער</a></li>
+    <li><a href="#guide" data-p="guide">הנחיות כלליות</a></li>
+    <li><a href="#step1" data-p="step1">שלב 1: מחקר</a></li>
+    <li><a href="#step2" data-p="step2">שלב 2: תכנון</a></li>
+    <li><a href="#step3" data-p="step3">שלב 3: תוכן</a></li>
+    <li><a href="#step4" data-p="step4">שלב 4: עיצוב</a></li>
+    <li><a href="#step5" data-p="step5">שלב 5: הגשה</a></li>
+  </ul></nav>
+</div></header>
+
+<!-- צורות חוזרות: שביל האור והניצוצות מתמונת השער -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="spark" viewBox="-10 -10 20 20"><path d="M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10Z" fill="#ffe7a8"/></symbol>
+  <symbol id="trail" viewBox="0 0 1400 600" preserveAspectRatio="none">
+    <g fill="none" stroke-linecap="round" vector-effect="non-scaling-stroke">
+      <path d="M-40 470C180 610 330 250 620 330S1080 560 1440 110" stroke="#ffb93a" stroke-opacity=".13" stroke-width="46"/>
+      <path d="M-40 470C180 610 330 250 620 330S1080 560 1440 110" stroke="#ffc95a" stroke-opacity=".3" stroke-width="16"/>
+      <path d="M-40 470C180 610 330 250 620 330S1080 560 1440 110" stroke="#fff0c2" stroke-width="3"/>
+      <path d="M-40 500C200 590 350 290 630 350S1090 520 1440 150" stroke="#ffd97a" stroke-opacity=".6" stroke-width="1.5"/>
+    </g>
+  </symbol>
+</defs></svg>
+
+<main>
+<!-- עמוד 1: שער -->
+<section class="page" id="cover" data-page="home" aria-labelledby="t1">
+  <svg class="ribbon" aria-hidden="true"><use href="#trail"/>
+    <use href="#spark" x="4%" y="14%" width="26" height="26"/><use href="#spark" x="95%" y="38%" width="30" height="30"/><use href="#spark" x="2%" y="55%" width="16" height="16"/><use href="#spark" x="92%" y="80%" width="18" height="18"/>
+  </svg>
+  <div class="frame">
+    <div class="head">
+      <div><h1 id="t1">ממחקר מעמיק למשחק רביעיות</h1></div>
+      <a class="btn" href="#guide">להנחיות המטלה <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="art"><img src="img/cover.webp" width="1672" height="941" alt="מורה יושבת ליד שולחן עם מחשב נייד, ספר פתוח וזכוכית מגדלת, ומולה מרחפות שלוש רביעיות של קלפים מאוירים: צמחים, חלל ומדע"></div>
+    <a class="btn below" href="#guide">להנחיות המטלה <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</section>
+
+<!-- עמוד 2: הנחיות כלליות -->
+<div class="page" data-page="guide" hidden>
+  <section class="hello">
+    <svg class="ribbon" aria-hidden="true"><use href="#trail"/>
+      <use href="#spark" x="5%" y="16%" width="28" height="28"/><use href="#spark" x="88%" y="12%" width="18" height="18"/><use href="#spark" x="90%" y="84%" width="24" height="24"/><use href="#spark" x="96%" y="70%" width="16" height="16"/>
+    </svg>
+    <div class="wrap">
+      <div>
+        <h1>ברוכים הבאים למטלה האסינכרונית!</h1>
+        <p>במשימה זו נתנסה בתהליך עבודה מבוסס נתונים:</p>
+      </div>
+      <div class="fan" aria-hidden="true">
+        <div class="card"><img src="img/flower.webp" alt=""></div>
+        <div class="card"><img src="img/moon.webp" alt=""></div>
+        <div class="card"><img src="img/microscope.webp" alt=""></div>
+        <div class="card"><img src="img/stars.webp" alt=""></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="way"><ol class="wrap">
+    <li><img src="img/research.webp" width="1125" height="645" alt="ספר פתוח, מחברת, מדגשים וזכוכית מגדלת על שולחן העבודה">
+      <h2>מחקר מעמיק</h2>
+      <p>קודם נשתמש ביכולות הבינה המלאכותית כדי לבצע מחקר מעמיק (<bdi>Deep Research</bdi>) ומבוסס מקורות על נושא מתוכנית הלימודים.</p></li>
+    <li><img src="img/game.webp" width="1125" height="645" alt="רביעיית קלפים מאוירים בנושא חלל: כוכב לכת, חללית, ירח וכוכבים">
+      <h2>משחק רביעיות</h2>
+      <p>ולאחר שנאסוף ונאמת את הידע – נבנה סביבו משחק קלפים חינוכי מסוג רביעיות, מעוצב ומוכן לשימוש בכיתה.</p></li>
+  </ol></section>
+
+  <section class="goal"><div class="wrap">
+    <h2>התוצר הסופי</h2>
+    <ul>
+      <li style="--c:var(--leaf)">
+        <svg class="pic" viewBox="0 0 260 190" aria-hidden="true">
+          <g transform="rotate(-4 120 95)"><rect x="66" y="16" width="118" height="158" rx="8" fill="#2f5d10" opacity=".45" transform="translate(6 7)"/><rect x="66" y="16" width="118" height="158" rx="8" fill="#fffaf0"/>
+          <rect x="80" y="32" width="62" height="9" rx="4" fill="#43256b"/><g fill="#cdbfda"><rect x="80" y="51" width="90" height="5" rx="2"/><rect x="80" y="62" width="82" height="5" rx="2"/><rect x="80" y="73" width="88" height="5" rx="2"/></g>
+          <g fill="#2fa7ad"><rect x="82" y="128" width="12" height="28"/><rect x="99" y="115" width="12" height="41"/><rect x="116" y="103" width="12" height="53"/><rect x="133" y="90" width="12" height="66"/></g></g>
+          <path d="M193 143l30 30" stroke="#2a1840" stroke-width="13" stroke-linecap="round"/><path d="M190 140l9 9" stroke="#c8912a" stroke-width="13"/>
+          <circle cx="168" cy="118" r="32" fill="#d8f1f5" fill-opacity=".72" stroke="#d9a236" stroke-width="8"/><path d="M149 113a21 21 0 0 1 15-14" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+        </svg>
+        <h3>דו"ח מחקר מעמיק</h3></li>
+      <li style="--c:var(--space)">
+        <div class="minis" aria-hidden="true"><div class="card"><img src="img/saturn.webp" alt=""></div><div class="card"><img src="img/rocket.webp" alt=""></div><div class="card"><img src="img/moon.webp" alt=""></div><div class="card"><img src="img/stars.webp" alt=""></div></div>
+        <h3>תוכן מלא למשחק רביעיות</h3><p><bdi dir="ltr">6–8</bdi> רביעיות, <bdi dir="ltr">24–32</bdi> קלפים</p></li>
+      <li style="--c:var(--lab)">
+        <svg class="pic" viewBox="0 0 260 190" aria-hidden="true">
+          <rect x="46" y="22" width="180" height="154" rx="6" fill="#7c3200" opacity=".4"/><rect x="40" y="15" width="180" height="154" rx="6" fill="#fffaf0"/>
+          <g stroke="#a58fb8" stroke-width="1.5" stroke-dasharray="5 4"><path d="M130 15v154M40 92h180"/></g>
+          <image href="img/flask.webp" x="60" y="22" width="46" height="64"/><image href="img/atom.webp" x="154" y="22" width="46" height="64"/><image href="img/leaf.webp" x="60" y="99" width="46" height="64"/><image href="img/microscope.webp" x="154" y="99" width="46" height="64"/>
+          <g fill="none" stroke="#2a1840" stroke-width="4"><circle cx="117" cy="183" r="6"/><circle cx="143" cy="183" r="6"/></g><path d="M120 177l17-37M140 177l-17-37" stroke="#8d86a0" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <h3>הדמיה ויזואלית</h3><p>עיצוב מוכן להדפסה או שיתוף</p><p class="enough">מספיק לעצב רביעייה אחת</p></li>
+    </ul>
+    <a class="btn dark" href="#step1">לשלב 1: מחקר מעמיק <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div></section>
+</div>
+
+<!-- עמוד 3: שלב 1, מחקר מעמיק -->
+<div class="page" data-page="step1" hidden>
+  <section class="hello">
+    <svg class="ribbon" aria-hidden="true"><use href="#trail"/>
+      <use href="#spark" x="5%" y="10%" width="28" height="28"/><use href="#spark" x="88%" y="8%" width="18" height="18"/><use href="#spark" x="90%" y="86%" width="24" height="24"/>
+    </svg>
+    <div class="wrap">
+      <h1>שלב 1: הגדרת מוקד ומחקר מעמיק (<bdi>Deep Research</bdi>)</h1>
+      <img class="scene" src="img/research.webp" width="1125" height="645" alt="ספר פתוח, מחברת, מדגשים וזכוכית מגדלת על שולחן העבודה">
+    </div>
+  </section>
+
+  <section class="what"><div class="wrap">
+    <h2>מה זה בכלל <bdi>Deep Research</bdi> (מחקר מעמיק) ולמה מתחילים ממנו?</h2>
+    <p class="lead">בניגוד לשיחה רגילה עם צ'אט בינה מלאכותית (שעונה מהזיכרון הכללי ועלולה לעיתים להמציא עובדות או להביא מידע שטחי), מצב <bdi>Deep Research</bdi> (זמין בכלים כמו <bdi>Gemini</bdi>, <bdi>ChatGPT</bdi>, <bdi>Perplexity</bdi> ו-<bdi>Claude</bdi>) פועל כמו עוזר מחקר אישי:</p>
+    <ul class="does">
+      <li style="--c:var(--leaf)"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 18v12M12 44v-7h40v7M32 30v14" fill="none" stroke="#fff" stroke-width="4"/><rect x="21" y="6" width="22" height="14" rx="4" fill="#fdeccb"/><rect x="3" y="43" width="17" height="14" rx="4" fill="#ffd97a"/><rect x="23.5" y="43" width="17" height="14" rx="4" fill="#ffd97a"/><rect x="44" y="43" width="17" height="14" rx="4" fill="#ffd97a"/></svg>
+        <p>הבינה בונה תוכנית עבודה ומפרקת את הנושא לתתי-שאלות.</p></li>
+      <li style="--c:var(--space)"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M43 43l15 15" stroke="#ffd97a" stroke-width="8" stroke-linecap="round"/><g fill="none" stroke="#fdeccb" stroke-width="3.5"><circle cx="27" cy="27" r="21" stroke-width="5"/><ellipse cx="27" cy="27" rx="9" ry="21"/><path d="M6 27h42M10 16h34M10 38h34"/></g></svg>
+        <p>היא גולשת בעשרות אתרים ומקורות מידע ברשת בזמן אמת, קוראת ומצליבה נתונים.</p></li>
+      <li style="--c:var(--lab)"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="4" width="40" height="56" rx="5" fill="#fdeccb"/><g stroke="#43256b" stroke-width="4" stroke-linecap="round"><path d="M44 15H28M44 25H20M44 34H20"/></g><g fill="none" stroke="#dd610c" stroke-width="4" stroke-linecap="round"><path d="M30 44h-4a5 5 0 0 0 0 10h4M35 44h4a5 5 0 0 1 0 10h-4M28 49h9"/></g></svg>
+        <p>בסיום התהליך (שלוקח לרוב מספר דקות), היא מפיקה דו"ח מחקר מקיף, מובנה ואמין, הכולל קישורים למקורות המידע שמהם נלקחו העובדות.</p></li>
+    </ul>
+  </div></section>
+
+  <section class="plus"><p class="wrap">היתרון הגדול הוא שאנחנו קודם כל אוספים ומאמתים ידע, ורק אחר כך בונים סביבו את המשחק והפדגוגיה.</p></section>
+
+  <section class="how"><div class="wrap">
+    <h2>איך מפעילים?</h2>
+    <p class="lead">כדי שהמחקר יהיה ממוקד ולא יתפזר, הגדירו שני נתונים בסיסיים בלבד: <b>נושא הלמידה</b> ו<b>שכבת הגיל</b>. פתחו כלי בינה (למשל <a href="https://gemini.google.com/" target="_blank" rel="noopener"><bdi>Gemini</bdi></a>), ובחרו במצב <bdi>Deep Research</bdi> (או "מחקר מעמיק" בסרגל הכלים של הצ'אט), כך:</p>
+    <!-- סימוני ההדגשה ממוקמים באחוזים מתוך צילום המסך -->
+    <ol class="shots">
+      <li><h3><span>לחצו על הפלוס בצד ימין, בחלונית שבה כותבים את הפרומפט.</span></h3>
+        <div class="shot"><div><img src="img/gemini-1-plus.webp" width="1434" height="446" alt="חלונית הפרומפט של Gemini. כפתור הפלוס מודגש בצד ימין"><i style="left:89%;top:51.5%;width:6.300%;height:19%;border-radius:50%"></i></div></div></li>
+      <li><h3><span>בחרו באפשרות "כלים נוספים", ואז בחרו באפשרות <bdi>Deep Research</bdi>.</span></h3>
+        <div class="shot"><div><img src="img/gemini-2-tools.webp" width="1434" height="926" loading="lazy" alt="התפריט שנפתח מהפלוס. מודגשות השורה כלים נוספים, ובתפריט המשנה השורה Deep Research"><i style="left:61.600%;top:87.200%;width:32%;height:9.400%"></i><i style="left:29.200%;top:87.200%;width:32%;height:9.400%"></i></div></div></li>
+      <li><h3><span>לפני כתיבת הפרומפט, שימו לב שזה מה שאתם רואים:</span></h3>
+        <div class="shot"><div><img src="img/gemini-3-ready.webp" width="1434" height="546" loading="lazy" alt="חלונית הפרומפט במצב מחקר: התווית Deep Research מודגשת ליד הפלוס, והכיתוב הוא מה היית רוצה לחקור"><i style="left:66.5%;top:56%;width:22.600%;height:15.600%;border-radius:99px"></i></div></div></li>
+    </ol>
+  </div></section>
+
+  <section class="write"><div class="wrap">
+    <h2>כעת גשו לכתיבת הפרומפט</h2>
+    <p class="lead">החליפו כאן, בתוך האתר, את הטקסט שבסוגריים <bdi dir="ltr">[ ]</bdi>. אחר כך העתיקו את הפרומפט והדביקו אותו בחלונית הצ'אט.</p>
+    <form class="paper" autocomplete="off">
+      <h3>פרומפט למחקר מעמיק (<bdi>Deep Research</bdi>)</h3>
+      <div class="ptext">
+        <p>בצע מחקר מעמיק ומבוסס מקורות בנושא <input id="topic" data-f="topic" type="text" aria-label="נושא הלמידה" placeholder="[כתבו כאן את נושא הלמידה]">, תוך התאמה לתוכנית הלימודים של משרד החינוך לתלמידי כיתה <input id="grade" data-f="grade" type="text" aria-label="הכיתה או הגיל" placeholder="[כתבו את הכיתה/גיל]">.</p>
+        <p>המטרה שלי היא להכיר את תתי-הנושאים המרכזיים כדי לבסס עליהם בהמשך משחק קלפים חינוכי מסוג רביעיות. אנא ארגן את דו"ח המחקר כך שיכלול:</p>
+        <ol>
+          <li>מיפוי של <bdi dir="ltr">8–10</bdi> תתי-נושאים או קטגוריות מרכזיות המרכיבים את הנושא.</li>
+          <li>עבור כל תת-נושא, פרט <bdi dir="ltr">4–5</bdi> מושגים, פריטים, אישים או אירועים מרכזיים הקשורים אליו.</li>
+          <li>עבור כל פריט, ספק הסבר קצר, הגדרה או עובדת טריוויה מדויקת ומעניינת המותאמת לרמת הגיל.</li>
+          <li>ציין את המקורות האמינים שעליהם התבססת, כדי שאוכל לאמת את המידע.</li>
+        </ol>
+      </div>
+      <div class="send"><button class="btn" type="submit">העתקת הפרומפט</button><p role="status"></p></div>
+    </form>
+  </div></section>
+  <section class="after"><div class="wrap">
+    <h2>שיגור הפרומפט ואישור תוכנית המחקר</h2>
+    <div class="approve">
+      <ol class="shots">
+        <li><h3><span>הדביקו את הפרומפט בחלונית הצ'אט, ולחצו על <bdi>Enter</bdi> או על כפתור השיגור.</span></h3></li>
+        <li><h3><span>תופיע תיבת השיח שבצילום, ובה תוכנית המחקר. קראו אותה ובחרו:</span></h3>
+          <p><b>עריכת התוכנית</b> – אם תרצו לשנות משהו לפני שמתחילים.</p>
+          <p><b>התחלת המחקר</b> – כדי לאשר את התוכנית ולהתחיל את המחקר.</p></li>
+        <li><h3><span>המתינו בסבלנות: המחקר לוקח כמה דקות.</span></h3></li>
+      </ol>
+      <div class="shot"><div><img src="img/gemini-4-plan.webp" width="838" height="926" loading="lazy" alt="תיבת השיח של תוכנית המחקר ב-Gemini, לדוגמה בנושא חגי ישראל. מודגשים הכפתורים עריכת התוכנית והתחלת המחקר, ומעליהם הכיתוב: יהיה מוכן עוד כמה דקות"><i style="left:42.4%;top:82.6%;width:27.2%;height:9.6%;border-radius:99px"></i><i style="left:8.4%;top:82.6%;width:31.8%;height:9.9%;border-radius:99px"></i></div></div>
+    </div>
+    <a class="btn dark" href="#step2">לשלב 2: התכנון הפדגוגי <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div></section>
+</div>
+
+<!-- עמוד 4: שלב 2, תכנון פדגוגי -->
+<div class="page" data-page="step2" hidden>
+  <section class="hello">
+    <svg class="ribbon" aria-hidden="true"><use href="#trail"/>
+      <use href="#spark" x="5%" y="10%" width="28" height="28"/><use href="#spark" x="88%" y="8%" width="18" height="18"/><use href="#spark" x="90%" y="86%" width="24" height="24"/>
+    </svg>
+    <div class="wrap">
+      <div>
+        <h1>שלב 2: התכנון הפדגוגי ועיצוב המבנה</h1>
+        <p>(על בסיס המחקר)</p>
+      </div>
+      <img class="scene" src="img/planning.webp" width="1125" height="645" alt="מורה חושבת ומתכננת ליד השולחן, עט בידה">
+    </div>
+  </section>
+
+  <section class="plus"><p class="wrap">עכשיו, כשדו"ח ה-<bdi>Deep Research</bdi> לפניכם, הגיע הזמן להפעיל שיקול דעת פדגוגי ולתכנן את המשחק:</p></section>
+
+  <ol class="plan">
+    <li class="lilac"><div class="wrap">
+      <div><h2>בקרת איכות ובחירת הקטגוריות</h2>
+        <p>קראו את הדו"ח ובדקו את המקורות. בחרו מתוכו את <bdi dir="ltr">6–8</bdi> הקטגוריות (הרביעיות) הכי רלוונטיות, מעניינות וחשובות להוראה בכיתה שלכם.</p></div>
+      <div class="pick" aria-hidden="true"><div class="card on"><img src="img/flower.webp" alt="" loading="lazy"></div><div class="card on"><img src="img/rocket.webp" alt="" loading="lazy"></div><div class="card on"><img src="img/atom.webp" alt="" loading="lazy"></div><div class="card"><img src="img/flask.webp" alt="" loading="lazy"></div><div class="card on"><img src="img/moon.webp" alt="" loading="lazy"></div><div class="card on"><img src="img/microscope.webp" alt="" loading="lazy"></div><div class="card"><img src="img/leaf.webp" alt="" loading="lazy"></div><div class="card on"><img src="img/stars.webp" alt="" loading="lazy"></div></div>
+    </div></li>
+    <li><div class="wrap">
+      <div><h2>דיוק המושגים</h2>
+        <p>ודאו שבכל רביעייה שנבחרה יש בדיוק 4 פריטים, ושהרמה שלהם מתאימה לתלמידים שלכם (ניתן לוותר על מושגים מורכבים מדי או להחליף אותם).</p></div>
+      <div class="quad" aria-hidden="true"><div class="card"><img src="img/saturn.webp" alt="" loading="lazy"></div><div class="card"><img src="img/rocket.webp" alt="" loading="lazy"></div><div class="card"><img src="img/moon.webp" alt="" loading="lazy"></div><div class="card"><img src="img/stars.webp" alt="" loading="lazy"></div><div class="card out"><img src="img/microscope.webp" alt="" loading="lazy"></div></div>
+    </div></li>
+    <li class="lilac"><div class="wrap wide">
+      <div><h2>בחירת השפה החזותית</h2>
+        <p>החליטו איזה סגנון עיצוב יתאים לתוכן שגיליתם ולגיל התלמידים, למשל:</p></div>
+      <ul class="styles"><li><div class="card"><svg viewBox="0 0 100 140" aria-hidden="true"><path fill="#ffd21f" d="M0 0h100v140H0z"/><g fill="#ff8a1f"><path d="M50 70L180 70L178 95Z"/><path d="M50 70L170 120L158 142Z"/><path d="M50 70L142 162L122 178Z"/><path d="M50 70L100 190L75 197Z"/><path d="M50 70L50 200L25 198Z"/><path d="M50 70L0 190L-22 178Z"/><path d="M50 70L-42 162L-58 142Z"/><path d="M50 70L-70 120L-77 95Z"/><path d="M50 70L-80 70L-78 45Z"/><path d="M50 70L-70 20L-58 -2Z"/><path d="M50 70L-42 -22L-22 -38Z"/><path d="M50 70L0 -50L25 -57Z"/><path d="M50 70L50 -60L75 -58Z"/><path d="M50 70L100 -50L122 -38Z"/><path d="M50 70L142 -22L158 -2Z"/><path d="M50 70L170 20L177 45Z"/></g><path d="M12 70A38 10 0 0 1 88 70" transform="rotate(-18 50 70)" fill="none" stroke="#1a1222" stroke-width="11"/><circle cx="50" cy="70" r="25" fill="#e9342b" stroke="#1a1222" stroke-width="3.5"/><path d="M30 58q20 8 42 0M27 78q22 9 46 0" stroke="#1a1222" stroke-width="3" fill="none"/><path d="M36 54q5-6 12-6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M12 70A38 10 0 0 0 88 70" transform="rotate(-18 50 70)" fill="none" stroke="#1a1222" stroke-width="11"/><path d="M12 70A38 10 0 0 0 88 70" transform="rotate(-18 50 70)" fill="none" stroke="#2fb4e9" stroke-width="5"/><path d="M20 12l8 8 10-6 1 11 11 3-9 7 3 11-11-4-8 8-3-11-11-2 8-8z" fill="#fff" stroke="#1a1222" stroke-width="3.5"/></svg></div>קומיקס צבעוני</li><li><div class="card"><svg viewBox="0 0 100 140" aria-hidden="true"><path fill="#fff" d="M0 0h100v140H0z"/><path d="M12 70A38 10 0 0 1 88 70" transform="rotate(-18 50 70)" fill="none" stroke="#2a1840" stroke-width="2"/><circle cx="50" cy="70" r="25" fill="#fff" stroke="#2a1840" stroke-width="2"/><path d="M12 70A38 10 0 0 0 88 70" transform="rotate(-18 50 70)" fill="none" stroke="#2a1840" stroke-width="2"/><circle cx="78" cy="34" r="3" fill="#dd610c"/></svg></div>איור מינימליסטי</li><li><div class="card"><svg viewBox="0 0 100 140" aria-hidden="true"><path fill="#fde3ec" d="M0 0h100v140H0z"/><path fill="#d9ecfb" d="M0 104q18-14 34-4 14-14 34-2 16-10 32 2v40H0z"/><path d="M12 70A38 10 0 0 1 88 70" transform="rotate(-18 50 70)" fill="none" stroke="#a9dcc8" stroke-width="6"/><circle cx="50" cy="70" r="25" fill="#cdb9ef" /><path d="M27 62q22 8 46-2v9q-22 9-48 2z" fill="#e3d6f8"/><path d="M12 70A38 10 0 0 0 88 70" transform="rotate(-18 50 70)" fill="none" stroke="#a9dcc8" stroke-width="6"/><path transform="translate(24 30) scale(0.7)" d="M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10Z" fill="#f9c98f"/><path transform="translate(76 24) scale(0.5)" d="M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10Z" fill="#f9c98f"/></svg></div>צבעי פסטל</li><li><div class="card"><svg viewBox="0 0 100 140" aria-hidden="true"><path fill="#f3dfb5" d="M0 0h100v140H0z"/><g fill="none" stroke-width="9"><circle cx="50" cy="140" r="78" stroke="#d9572b"/><circle cx="50" cy="140" r="65" stroke="#e79b2f"/><circle cx="50" cy="140" r="52" stroke="#2f7f7a"/></g><path d="M12 70A38 10 0 0 1 88 70" transform="rotate(-18 50 70)" fill="none" stroke="#6b3a24" stroke-width="5"/><circle cx="50" cy="70" r="25" fill="#d9572b" /><path d="M28 58h44M25 70h50M28 82h44" stroke="#f3dfb5" stroke-width="3"/><path d="M12 70A38 10 0 0 0 88 70" transform="rotate(-18 50 70)" fill="none" stroke="#6b3a24" stroke-width="5"/><path transform="translate(22 24) scale(0.9)" d="M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10Z" fill="#2f7f7a"/><path transform="translate(80 32) scale(0.6)" d="M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10Z" fill="#6b3a24"/></svg></div>רטרו</li><li><div class="card"><svg viewBox="0 0 100 140" aria-hidden="true"><defs><radialGradient id="an" cx=".35" cy=".3" r=".8"><stop stop-color="#ffc27d"/><stop offset="1" stop-color="#e8577e"/></radialGradient></defs><path fill="#31297f" d="M0 0h100v140H0z"/><circle cx="50" cy="150" r="62" fill="#5b46b5"/><path d="M12 70A38 10 0 0 1 88 70" transform="translate(0 9) rotate(-12 50 70)" fill="none" stroke="#ffe08a" stroke-width="6"/><circle cx="50" cy="70" r="25" fill="url(#an)" /><path d="M12 70A38 10 0 0 0 88 70" transform="translate(0 9) rotate(-12 50 70)" fill="none" stroke="#ffe08a" stroke-width="6"/><g fill="#fff"><circle cx="42" cy="63" r="7"/><circle cx="59" cy="63" r="7"/></g><g fill="#2a1840"><circle cx="43" cy="64" r="4.2"/><circle cx="58" cy="64" r="4.2"/></g><g fill="#fff"><circle cx="44.5" cy="62" r="1.5"/><circle cx="59.5" cy="62" r="1.5"/></g><path transform="translate(20 26) scale(0.7)" d="M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10Z" fill="#ffe08a"/><path transform="translate(82 36) scale(0.5)" d="M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10Z" fill="#ffe08a"/><path transform="translate(74 16) scale(0.4)" d="M0-10Q1-1 10 0 1 1 0 10-1 1-10 0-1-1 0-10Z" fill="#fff"/><path d="M45 73q5 5 10 0" stroke="#2a1840" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div>סגנון אנימציה</li></ul>
+      <a class="btn dark" href="#step3">לשלב 3: תוכן המשחק <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div></li>
+  </ol>
+</div>
+
+<!-- עמוד 5: שלב 3, תוכן המשחק -->
+<div class="page" data-page="step3" hidden>
+  <section class="hello">
+    <svg class="ribbon" aria-hidden="true"><use href="#trail"/>
+      <use href="#spark" x="5%" y="10%" width="28" height="28"/><use href="#spark" x="88%" y="8%" width="18" height="18"/><use href="#spark" x="90%" y="86%" width="24" height="24"/>
+    </svg>
+    <div class="wrap">
+      <h1>שלב 3: זיקוק המחקר לכדי תוכן משחק הרביעיות</h1>
+      <img class="scene" src="img/distill.webp" width="1125" height="645" alt="זכוכית מגדלת ומדגשים על השולחן, ולצידם רביעיית קלפים בנושא מדע מוקפת שביל אור זהוב">
+    </div>
+  </section>
+
+  <section class="how"><div class="wrap">
+    <h2>בודקים את המחקר וחוזרים לשיחה</h2>
+    <ol class="shots big">
+      <li><h3><span>כך יופיע לפניכם דו"ח המחקר. קראו ובדקו אותו.</span></h3></li>
+      <li><h3><span>אחרי שבדקתם את המחקר, לחצו על ה-<bdi>X</bdi> בצד שמאל כדי לסגור אותו ולעבור להפקת התוכן למשחק.</span></h3>
+        <div class="shot left"><div><img src="img/gemini-5-report.webp" width="2000" height="988" loading="lazy" alt="דו&quot;ח המחקר פתוח ב-Gemini לצד השיחה. כפתור ה-X לסגירת הדו&quot;ח מודגש בפינה השמאלית העליונה"><i style="left:3%;top:3.3%;width:3%;height:6.1%;border-radius:50%"></i></div></div></li>
+    </ol>
+  </div></section>
+
+  <section class="plus"><p class="wrap">אחרי שהחלטתם אילו רביעיות ייכנסו למשחק, המשיכו באותה שיחה (כדי שהבינה תתבסס אך ורק על המחקר שזה עתה הפיקה) ושלחו את הפרומפט הבא:</p></section>
+
+  <section class="write"><div class="wrap">
+    <h2>פרומפט להמרת המחקר לקלפי רביעיות</h2>
+    <p class="lead">החליפו כאן, בתוך האתר, את הטקסט שבסוגריים <bdi dir="ltr">[ ]</bdi>, ואז העתיקו את הפרומפט.</p>
+    <form class="paper" data-done="הפרומפט הועתק. הדביקו אותו בצ'אט, ולפני השליחה בטלו את Deep Research." autocomplete="off">
+      <div class="ptext">
+        <p>בהתבסס אך ורק על דו"ח המחקר שיצרת בשלב הקודם, הפק עבורי כעת את התוכן המלא והסופי למשחק קלפים מסוג רביעיות לתלמידי כיתה <input id="grade3" data-f="grade" type="text" aria-label="הכיתה או הגיל" placeholder="[כתבו את הכיתה/גיל]">.</p>
+        <p>המשחק יכלול את הרביעיות הבאות בלבד: <textarea id="cats" data-f="cats" rows="2" aria-label="שמות הקטגוריות" placeholder="[כתבו את שמות 6–8 הקטגוריות שבחרתם מתוך הדו&quot;ח]"></textarea><span class="dot">.</span></p>
+        <p>הצג את כל הקלפים בצורה מסודרת. עבור כל קלף ציין:</p>
+        <ol>
+          <li>שם הרביעייה (הקטגוריה המרכזית).</li>
+          <li>שם הקלף הספציפי.</li>
+          <li>רשימת 4 הקלפים המרכיבים את הרביעייה (כדי שהתלמידים ידעו בדיוק מה לבקש מהשחקנים האחרים).</li>
+          <li>עובדת מפתח או הגדרה קצרה (עד 15 מילים) בשפה ברורה, עברית תקנית ומותאמת גיל.</li>
+        </ol>
+        <p>בסיום, הוסף גם תקציר ברור וקצר של חוקי המשחק המיועד לתלמידים.</p>
+      </div>
+      <div class="send"><button class="btn" type="submit">העתקת הפרומפט</button><p role="status"></p></div>
+    </form>
+  </div></section>
+
+  <section class="after"><div class="wrap">
+    <h2>לפני השליחה: מבטלים את <bdi>Deep Research</bdi></h2>
+    <ol class="shots from3">
+      <li><h3><span>הדביקו את הפרומפט בתיבת הצ'אט, באותה שיחה.</span></h3></li>
+      <li><h3><span>לחצו על ה-<bdi>X</bdi> שליד הכיתוב <bdi>Deep Research</bdi> כדי לבטל אותו. אחרת עלול להתחיל מחקר חדש.</span></h3>
+        <div class="shot"><div><img src="img/gemini-6-cancel.webp" width="1368" height="566" loading="lazy" alt="תיבת הצ'אט של Gemini עם הפרומפט המודבק. מודגש כפתור ה-X שליד התווית Deep Research"><i style="left:63.7%;top:77.4%;width:5%;height:12.1%;border-radius:50%"></i></div></div></li>
+      <li><h3><span>עכשיו שלחו את הפרומפט: לחצו על <bdi>Enter</bdi> או על כפתור השיגור.</span></h3></li>
+    </ol>
+    <a class="btn dark" href="#step4">לשלב 4: עיצוב הקלפים <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div></section>
+</div>
+
+<!-- עמוד 6: שלב 4, עיצוב הקלפים -->
+<div class="page" data-page="step4" hidden>
+  <section class="hello">
+    <svg class="ribbon" aria-hidden="true"><use href="#trail"/>
+      <use href="#spark" x="5%" y="10%" width="28" height="28"/><use href="#spark" x="88%" y="8%" width="18" height="18"/><use href="#spark" x="90%" y="86%" width="24" height="24"/>
+    </svg>
+    <div class="wrap">
+      <div>
+        <h1>שלב 4: יצירת העיצוב והאיורים</h1>
+        <p>(הפקת ויזואל לקלפים)</p>
+      </div>
+      <img class="scene" src="img/design.webp" width="1125" height="645" alt="שתי רביעיות של קלפים מאוירים: צמחים וחלל">
+    </div>
+  </section>
+
+  <section class="plus"><p class="wrap">לאחר שיש לכם תוכן מבוסס מחקר ומאושר, נעבור להפקת העיצוב החזותי של הקלפים.</p></section>
+
+  <section class="how"><div class="wrap">
+    <h2>יצירת הקלפים במחולל תמונות</h2>
+    <div class="approve">
+      <ol class="shots from0">
+        <li><h3><span>המשיכו באותה שיחה, כדי שהקלפים יתבססו על התוכן שאישרתם.</span></h3></li>
+        <li><h3><span>לחצו על הפלוס בצד ימין ובחרו באפשרות "יצירת תמונה".</span></h3></li>
+        <li><h3><span>צרו רביעייה אחת: תמונה אחת ובה 4 קלפים. אין צורך להפיק את כל 32 הקלפים.</span></h3></li>
+      </ol>
+      <div class="sheet" aria-hidden="true"><div class="card"><img src="img/saturn.webp" alt="" loading="lazy"></div><div class="card"><img src="img/rocket.webp" alt="" loading="lazy"></div><div class="card"><img src="img/moon.webp" alt="" loading="lazy"></div><div class="card"><img src="img/stars.webp" alt="" loading="lazy"></div></div>
+    </div>
+  </div></section>
+
+  <section class="write"><div class="wrap">
+    <h2>פרומפט ליצירת הרביעייה</h2>
+    <p class="lead">החליפו כאן, בתוך האתר, את התוכן שבסוגריים <bdi dir="ltr">[ ]</bdi>, ואז העתיקו את הפרומפט.</p>
+    <form class="paper" autocomplete="off" data-done="הפרומפט הועתק. הדביקו אותו בצ'אט ולחצו על Enter כדי ליצור את הקלפים.">
+      <div class="ptext">
+        <p>צור תמונה של דף ובו 4 קלפים מוכנים למשחק רביעיות חינוכי בנושא <input id="topic4" data-f="topic" type="text" aria-label="נושא המשחק" placeholder="[נושא המשחק]">. הקלפים הם הרביעייה <input id="quartet" data-f="quartet" type="text" aria-label="שם הרביעייה" placeholder="[שם הרביעייה]">, לפי התוכן שהפקת בשיחה הזו.</p>
+        <p>סגנון העיצוב: <textarea id="style" data-f="style" rows="1" aria-label="סגנון העיצוב" placeholder="[למשל: קומיקס צבעוני / איור וקטורי נקי / פסטל רך]"></textarea><span class="dot">.</span></p>
+        <p>כל קלף צריך לכלול מסגרת ברורה, כותרת עליונה לשם הרביעייה, איור מרכזי חינני המתאר את המושג של אותו קלף, ואזור נקי לרשימת 4 הפריטים והטקסט.</p>
+        <p>ארבעת המושגים, אחד לכל קלף: <textarea id="items" data-f="items" rows="2" aria-label="ארבעת המושגים של הרביעייה" placeholder="[כתבו את 4 המושגים של הרביעייה]"></textarea><span class="dot">.</span></p>
+        <p>סדר את הקלפים בשתי שורות של שני קלפים, בגודל זהה ועם רווח ביניהם, כך שיהיה אפשר לגזור אותם.</p>
+        <p>השתמש בצבעים מזמינים ונעימים לעין, ללא עומס ויזואלי, כך שיתאים לתלמידי בית ספר <select id="level" data-f="level" aria-label="שלב הלימוד"><option value="">[יסודי / חט"ב / תיכון]</option><option>יסודי</option><option>חט"ב</option><option>תיכון</option></select>.</p>
+      </div>
+      <div class="send"><button class="btn" type="submit">העתקת הפרומפט</button><p role="status"></p></div>
+    </form>
+
+    <h2 class="second">מפעילים את הפרומפט ויוצרים את הקלפים</h2>
+    <ol class="shots run">
+      <li><h3><span>הדביקו את הפרומפט בתיבת הצ'אט.</span></h3></li>
+      <li><h3><span>לחצו על <bdi>Enter</bdi> (או על כפתור השיגור) כדי להפעיל את הפרומפט. רק אחרי הלחיצה הבינה מתחילה ליצור את הקלפים.</span></h3></li>
+      <li><h3><span>המתינו עד שתופיע התמונה עם 4 הקלפים.</span></h3></li>
+    </ol>
+
+    <h2 class="second">רשות: פרומפט לרביעיות נוספות</h2>
+    <p class="lead">למטלה מספיקה רביעייה אחת. רוצים להמשיך? כשאתם מרוצים מהסגנון, המשיכו באותה שיחה וחזרו על הפרומפט הזה לכל רביעייה. גם כאן, הדביקו ולחצו על <bdi>Enter</bdi> כדי ליצור את הקלפים.</p>
+    <form class="paper" autocomplete="off" data-done="הפרומפט הועתק. הדביקו אותו בצ'אט ולחצו על Enter כדי ליצור את הקלפים.">
+      <div class="ptext">
+        <p>צור עכשיו תמונה נוספת, ובה 4 הקלפים של הרביעייה <input id="quartet2" data-f="quartet2" type="text" aria-label="שם הרביעייה הבאה" placeholder="[שם הרביעייה הבאה]">, לפי התוכן שהפקת בשיחה הזו.</p>
+        <p>ארבעת המושגים, אחד לכל קלף: <textarea id="items2" data-f="items2" rows="2" aria-label="ארבעת המושגים של הרביעייה" placeholder="[כתבו את 4 המושגים של הרביעייה]"></textarea><span class="dot">.</span></p>
+        <p>שמור על אותו סגנון עיצוב, אותה מסגרת, אותו גודל קלפים ואותו סידור כמו בתמונה הקודמת.</p>
+      </div>
+      <div class="send"><button class="btn" type="submit">העתקת הפרומפט</button><p role="status"></p></div>
+    </form>
+  </div></section>
+
+  <section class="after"><div class="wrap note">
+    <h2>הערה חשובה למורים</h2>
+    <p class="lead">בעברית, מחוללי תמונות מתקשים לעיתים בכתיבת טקסט מדויק. אם הטקסט יוצא משובש, מומלץ לבקש מהבינה ליצור את האיור בלבד ללא טקסט, ולהוסיף את הטקסט בעצמכם ב-<a href="https://www.canva.com/" target="_blank" rel="noopener"><bdi>Canva</bdi></a>.</p>
+    <a class="btn dark" href="#step5">לשלב 5: העלאה לפדלט <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H4m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div></section>
+</div>
+
+<!-- עמוד 7: שלב 5, הגשה בפדלט -->
+<div class="page" data-page="step5" hidden>
+  <section class="hello">
+    <svg class="ribbon" aria-hidden="true"><use href="#trail"/>
+      <use href="#spark" x="5%" y="10%" width="28" height="28"/><use href="#spark" x="88%" y="8%" width="18" height="18"/><use href="#spark" x="90%" y="86%" width="24" height="24"/>
+    </svg>
+    <div class="wrap">
+      <h1>שלב 5: העלאת הקלפים לפדלט</h1>
+      <img class="scene" src="img/share.webp" width="1125" height="645" alt="רביעיית קלפים בנושא מדע על השולחן, מוקפת שביל אור זהוב, ליד עציץ פורח">
+    </div>
+  </section>
+
+  <section class="plus"><p class="wrap">אין צורך להפיק 32 קלפים. מספיק להפיק רביעייה אחת, ורק אותה להעלות לפדלט.</p></section>
+
+  <section class="how"><div class="wrap">
+    <h2>מורידים את תמונת הקלפים</h2>
+    <div class="approve">
+      <ol class="shots from0">
+        <li><h3><span>לחצו על שלוש הנקודות <bdi>(⋯)</bdi> בצד ימין למעלה, בתוך התמונה שנוצרה.</span></h3></li>
+        <li><h3><span>בחרו באפשרות "הורדה". התמונה תישמר במכשיר שלכם.</span></h3></li>
+      </ol>
+      <div class="shot"><div><img src="img/gemini-7-download.webp" width="920" height="1170" loading="lazy" alt="תמונה של רביעיית קלפים שנוצרה ב-Gemini. מודגשות שלוש הנקודות בצד ימין למעלה, והאפשרות הורדה בתפריט שנפתח"><i style="left:70.4%;top:4%;width:7.6%;height:5.6%;border-radius:99px"></i><i style="left:74%;top:11.2%;width:19%;height:6%"></i></div></div>
+    </div>
+  </div></section>
+
+  <section class="after"><div class="wrap">
+    <h2>מעלים את הקלפים לפדלט</h2>
+    <ol class="shots up">
+      <li><h3><span>פתחו את לוח הפדלט בלחיצה על הכפתור שלמטה, ולחצו בו על הפלוס (+).</span></h3></li>
+      <li><h3><span>כתבו בכותרת את שמכם ואת נושא המשחק.</span></h3></li>
+      <li><h3><span>צרפו את תמונת הקלפים שהורדתם, ופרסמו.</span></h3></li>
+    </ol>
+    <a class="board" href="https://padlet.com/arielkle/breakout-room/BbjnqxLDD1mkq93Q-qPBkXlNNlP9qbeOl" target="_blank" rel="noopener">
+      <img src="img/leaf.webp" alt=""><img src="img/rocket.webp" alt=""><img src="img/microscope.webp" alt="">
+      <span>פתיחת לוח הפדלט להגשה <small>הלוח ייפתח בחלון חדש</small></span>
+    </a>
+  </div></section>
+</div>
+</main>
+
+<footer><div class="wrap">
+  <img src="img/ariel.webp" width="192" height="194" alt="אריאל קלפנר">
+  <p>כל הזכויות שמורות ל<b>אריאל קלפנר</b>, מומחה לשילוב בינה מלאכותית בתהליכי הוראה, למידה והערכה · <a href="tel:+972509540538"><bdi dir="ltr">050-9540538</bdi></a></p>
+</div></footer>
+
+<script>
+{
+  // מעבר בין עמודים לפי הכתובת. להוספת עמוד: אלמנט עם data-page וקישור תואם בתפריט
+  const pages = [...document.querySelectorAll('[data-page]')];
+  const links = document.querySelectorAll('.nav [data-p]');
+  const show = () => {
+    const h = location.hash.slice(1);
+    const id = pages.some(p => p.dataset.page === h) ? h : 'home';
+    pages.forEach(p => p.hidden = p.dataset.page !== id);
+    links.forEach(a => a.dataset.p === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    window.scrollTo(0, 0);
+  };
+  addEventListener('hashchange', show);
+  show();
+}
+{
+  // פרומפטים: מילוי השדות והעתקה כטקסט נקי. שדות עם אותו data-f (למשל הכיתה) משותפים לכל העמודים
+  const all = [...document.querySelectorAll('.ptext [data-f]')];
+  const key = f => 'quartets-' + f.dataset.f;
+  all.forEach(f => {
+    try { f.value = localStorage.getItem(key(f)) || ''; } catch {}
+    f.addEventListener('input', () => {
+      all.filter(o => o.dataset.f === f.dataset.f).forEach(o => { if (o !== f) o.value = f.value; o.removeAttribute('aria-invalid'); });
+      f.closest('form').querySelector('[role=status]').textContent = '';
+      try { localStorage.setItem(key(f), f.value); } catch {}
+    });
+  });
+  const val = f => f.value.split(/\n+/).map(x => x.trim().replace(/,$/, '')).filter(Boolean).join(', ');
+  const line = el => [...el.childNodes].map(n => n.dataset?.f ? val(n) : n.textContent).join('').replace(/\s+/g, ' ').trim();
+  const promptText = box => [...box.children].map(el => el.tagName === 'OL'
+    ? '\n' + [...el.children].map((li, i) => `${i + 1}. ${line(li)}\n`).join('') : line(el)).join('\n').trim();
+  const copy = async text => {
+    try { await navigator.clipboard.writeText(text); return true; } catch {}
+    const t = Object.assign(document.createElement('textarea'), { value: text });
+    t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch {}
+    t.remove(); return ok;
+  };
+  document.querySelectorAll('form.paper').forEach(form => form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const box = form.querySelector('.ptext'), msg = form.querySelector('[role=status]');
+    const empty = [...box.querySelectorAll('[data-f]')].filter(f => !val(f));
+    if (empty.length) {
+      empty.forEach(f => f.setAttribute('aria-invalid', 'true'));
+      msg.textContent = empty.length > 2 ? 'לפני ההעתקה, מלאו את השדות המסומנים.' : 'לפני ההעתקה, מלאו את ' + empty.map(f => f.getAttribute('aria-label')).join(' ואת ') + '.';
+      empty[0].focus(); return;
+    }
+    msg.textContent = await copy(promptText(box)) ? form.dataset.done || 'הפרומפט הועתק. עכשיו הדביקו אותו בצ\'אט.' : 'ההעתקה נחסמה בדפדפן. סמנו את הטקסט והעתיקו ידנית.';
+    form.querySelector('.btn').focus();
+  }));
+}
+</script>
+</body>
+</html>
